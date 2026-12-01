@@ -140,12 +140,22 @@ function ActiveState({
         <h2 className="font-display text-[24px] font-medium leading-heading tracking-display text-text-primary [text-wrap:balance]">
           How Cleared knows it got this right
         </h2>
-        <p className="text-text-secondary [text-wrap:pretty]">
-          Cleared ran its reasoning on this question three separate times and checked
-          that all three runs agreed before committing to{" "}
-          <span className={`font-medium ${v.cls}`}>{v.word}</span>. A sanity check on
-          the model&apos;s own consistency.
-        </p>
+        {output.verdict === "refuse_out_of_scope" ? (
+          <p className="text-text-secondary [text-wrap:pretty]">
+            Cleared chose to{" "}
+            <span className={`font-medium ${v.cls}`}>{v.word}</span> instead of guessing.
+            Refusals skip the consistency check: there&apos;s no answer to verify, only a
+            question back to you.
+          </p>
+        ) : (
+          <p className="text-text-secondary [text-wrap:pretty]">
+            Cleared ran its reasoning on this question {output.consistency_votes.total}{" "}
+            separate times, and {output.consistency_votes.agree} of{" "}
+            {output.consistency_votes.total} agreed. It needs a majority before it will
+            resolve; without one, it escalates to a human. Final verdict:{" "}
+            <span className={`font-medium ${v.cls}`}>{v.word}</span>.
+          </p>
+        )}
         <p className="text-text-secondary [text-wrap:pretty]">
           Your specific question matches one of 40 test cases we authored to cover
           this kind of access scenario. Cleared answered all 40 correctly. We also use

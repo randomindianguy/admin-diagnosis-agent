@@ -54,13 +54,13 @@ Cleared integrates with three real workspaces. Okta backs identity and group mem
 The agent runs a fixed pipeline against retrieval, identity graph, and permission state:
 
 1. **Scope check** — workspace access question, or out of scope?
-2. **Retrieval** — look up the relevant runbook with a sufficiency threshold. Below the threshold, refuse.
+2. **Retrieval** — look up the relevant runbook and score how closely it matches. Below the sufficiency threshold, Cleared won't resolve; the ticket escalates to a human.
 3. **Identity** — resolve memberships from Okta, including nested subgroups.
 4. **Permission** — does the resource actually grant access?
-5. **Self-consistency** — three samples must agree before committing.
+5. **Self-consistency** — run the diagnosis three times; at least two must agree. One outlier is absorbed; a three-way split fails.
 6. **Verdict** — the model picks resolve, escalate, or refuse via tools with explicit prerequisites.
 
-The pipeline is fixed. The model picks the verdict; the gates decide what evidence is on the table.
+The pipeline is fixed. The model picks the verdict; the gates decide whether a resolve stands. If either gate fails, a resolve becomes an escalate. Refusals skip the gates, since there's no answer to verify.
 
 Refusal is a real verdict, not a fallback. When the agent can't ground an answer, it asks one specific question instead of enumerating options.
 

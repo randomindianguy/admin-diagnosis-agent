@@ -3,7 +3,7 @@ import { resetAllPersonas } from "@/lib/reset-personas";
 
 // POST /api/reset-public — visitor-triggered demo reset (SID-82). Unlike the
 // CRON_SECRET-gated GET /api/reset, this is INTENTIONALLY unauthenticated: during
-// a broadcast the hourly cron can't keep up with peak traffic, so any visitor can
+// a broadcast the daily cron can't keep up with peak traffic, so any visitor can
 // clear the demo back to baseline on demand. Calls the SAME resetAllPersonas() the
 // cron uses; the gated route is left untouched as the safety net. Reads
 // scenario.json + writes Okta → Node.js runtime, not edge.

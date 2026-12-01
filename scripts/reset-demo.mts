@@ -1,7 +1,7 @@
 // Thin CLI wrapper (SID-74) around resetAllPersonas() — the SAME logic the
 // /api/reset cron endpoint runs. Logs a human-readable per-persona diff. Run
 // between demos so reviewer experiments (submit → approve, a real group grant)
-// don't pollute across runs; the hourly Vercel cron does this automatically.
+// don't pollute across runs; the daily Vercel cron does this automatically.
 //
 // Run: node --env-file=.env.local scripts/reset-demo.mts
 

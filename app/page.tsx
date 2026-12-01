@@ -466,7 +466,7 @@ export default function Home() {
             endUserUnseenCount={endUserUnseenCount}
           />
           {/* SID-82: visitor-triggered demo reset — admin view only. During a
-              broadcast the hourly cron can't keep up with peak traffic, so anyone
+              broadcast the daily cron can't keep up with peak traffic, so anyone
               can clear the demo to baseline on demand. No confirm modal by design. */}
           {personaView === "admin" && (
             <button

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { resetAllPersonas } from "@/lib/reset-personas";
 
 // GET /api/reset — restores every demo persona to its seeded Okta group state
-// (SID-74). Invoked hourly by the Vercel cron in vercel.json, so reviewer
+// (SID-74). Invoked daily (Hobby plan limit) by the Vercel cron in vercel.json, so reviewer
 // experiments (submit → approve writes a real group grant) don't pollute across
 // demos. Reads filesystem (scenario.json) + calls Okta → Node.js runtime, not edge.
 export const runtime = "nodejs";
